@@ -141,14 +141,15 @@ class Beam(pg.sprite.Sprite):
     """
     ビームに関するクラス
     """
-    def __init__(self, bird: Bird):
+    def __init__(self, bird: Bird, angle0: float = 0):
         """
         ビーム画像Surfaceを生成する
-        引数 bird：ビームを放つこうかとん
+        引数1 bird：ビームを放つこうかとん
+        引数2 angle0：こうかとんの向きに加算する回転角度（デフォルト0）
         """
         super().__init__()
         self.vx, self.vy = bird.dire
-        angle = math.degrees(math.atan2(-self.vy, self.vx))
+        angle = math.degrees(math.atan2(-self.vy, self.vx)) + angle0
         self.image = pg.transform.rotozoom(pg.image.load(f"fig/beam.png"), angle, 1.0)
         self.vx = math.cos(math.radians(angle))
         self.vy = -math.sin(math.radians(angle))
@@ -165,6 +166,30 @@ class Beam(pg.sprite.Sprite):
         self.rect.move_ip(self.speed*self.vx, self.speed*self.vy)
         if check_bound(self.rect) != (True, True):
             self.kill()
+
+
+class NeoBeam:
+    """
+    一度に複数方向へビームを発射する弾幕に関するクラス
+    """
+    def __init__(self, bird: Bird, num: int):
+        """
+        弾幕を生成する
+        引数1 bird：ビームを放つこうかとん
+        引数2 num：ビームの数
+        """
+        self.bird = bird
+        self.num = num
+
+    def gen_beams(self) -> list[Beam]:
+        """
+        -50°～+50°の範囲で，ビーム数の分だけ角度をずらしたBeamインスタンスを生成する
+        戻り値：Beamインスタンスのリスト
+        """
+        if self.num <= 1:
+            return [Beam(self.bird)]
+        step = 100 // (self.num - 1)  # ビーム数が5なら25，3なら50
+        return [Beam(self.bird, angle) for angle in range(-50, +51, step)]
 
 
 class Explosion(pg.sprite.Sprite):
@@ -314,7 +339,11 @@ def main():
             if event.type == pg.QUIT:
                 return 0
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
-                beams.add(Beam(bird))
+                if key_lst[pg.K_LSHIFT]:
+                    # 左Shiftキーを押しながらスペースキーで弾幕を発射
+                    beams.add(NeoBeam(bird, 5).gen_beams())
+                else:
+                    beams.add(Beam(bird))
             if event.type == pg.KEYDOWN and event.key == pg.K_RETURN:
                 if score.value > 200:
                     gras.add(Gravity(400))
