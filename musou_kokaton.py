@@ -318,17 +318,10 @@ def main():
                 return 0
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 beams.add(Beam(bird))
-<<<<<<< HEAD
-            if event.type == pg.KEYDOWN and event.key == pg.K_RETURN:
-                if score.value > 200:
-                    gras.add(Gravity(400))
-                    score.value -= 200
-=======
-            if event.type == pg.KEYDOWN and event.key == pg.K_e:
+            if event.type == pg.KEYDOWN and event.key == pg.K_e:  # ここから追加
                 if score.value > 20:
                     EMP(emys, bombs, screen)
                     score.value -= 20
->>>>>>> C0A25213/feature3
         screen.blit(bg_img, [0, 0])
 
         if tmr%200 == 0:  # 200フレームに1回，敵機を出現させる
