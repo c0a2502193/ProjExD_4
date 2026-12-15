@@ -296,18 +296,15 @@ def main():
                 return 0
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 beams.add(Beam(bird))
-<<<<<<< HEAD
             if event.type == pg.KEYDOWN and event.key == pg.K_RETURN:
                 if score.value > 200:
                     gras.add(Gravity(400))
                     score.value -= 200
-=======
             if event.type == pg.KEYDOWN and event.key == pg.K_RSHIFT:
                 if score.value > 100:
                     bird.state = "hyper"
                     bird.hyper_life = 500
                     score.value -= 100
->>>>>>> C0A25021/feature4
         screen.blit(bg_img, [0, 0])
 
         if tmr%200 == 0:  # 200フレームに1回，敵機を出現させる
@@ -367,9 +364,4 @@ if __name__ == "__main__":
     pg.init()
     main()
     pg.quit()
-<<<<<<< HEAD
     sys.exit()
-    
-=======
-    sys.exit()
->>>>>>> C0A25021/feature4
